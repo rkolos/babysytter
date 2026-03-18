@@ -20,13 +20,147 @@ dependencies:
 form:
   validation: loose
   fields:
-    dropdown.enabled:
-        type: toggle
-        label: Dropdown in Menu
-        highlight: 1
-        default: 1
-        options:
-          1: PLUGIN_ADMIN.ENABLED
-          0: PLUGIN_ADMIN.DISABLED
-        validate:
-          type: bool
+    tabs:
+      type: tabs
+      active: 1
+      fields:
+        content_tab:
+          type: tab
+          title: General
+          fields:
+            dropdown.enabled:
+              type: toggle
+              label: Dropdown in Menu
+              highlight: 1
+              default: 1
+              options:
+                1: PLUGIN_ADMIN.ENABLED
+                0: PLUGIN_ADMIN.DISABLED
+              validate:
+                type: bool
+        nav_tab:
+          type: tab
+          title: Navigation
+          fields:
+            theme_main_menu:
+              type: list
+              label: Головне меню (Бургер)
+              help: 'Список посилань, що відображаються у повноекранному меню'
+              fields:
+                .text:
+                  type: text
+                  label: Назва пункту
+                .url:
+                  type: text
+                  label: Посилання
+                .has_dropdown:
+                  type: toggle
+                  label: Додати підменю?
+                  highlight: 1
+                  default: 0
+                  options:
+                    1: Так
+                    0: Ні
+                .dropdown:
+                  type: list
+                  label: Пункти підменю
+                  show_if: "theme_main_menu.has_dropdown == 1"
+                  fields:
+                    .text:
+                      type: text
+                      label: Назва підпункту
+                    .url:
+                      type: text
+                      label: Посилання
+        header_tab:
+          type: tab
+          title: Header Settings
+          fields:
+            theme_logo_section:
+              type: section
+              title: Logo Configuration
+              underline: true
+            theme_logo_type:
+              type: select
+              label: Logo Source
+              default: 'svg_code'
+              options:
+                'svg_code': SVG-код (вставка)
+                'file': Завантажити зображення
+            theme_logo_svg:
+              type: textarea
+              label: SVG Inline Code
+              help: 'Вставте код <svg>...</svg> для максимальної чіткості'
+              show_if: "theme_logo_type == 'svg_code'"
+            theme_logo_file:
+              type: filepicker
+              label: Файл зображення логотипу
+              folder: 'theme://assets/images'
+              show_if: "theme_logo_type == 'file'"
+            theme_header_links:
+              type: list
+              label: Utility Links (Top Menu)
+              help: 'Ссылки в центре прозрачной шапки (Contact, Prospectus и т.д.)'
+              style: vertical
+              fields:
+                .text:
+                  type: text
+                  label: Link Text
+                .url:
+                  type: text
+                  label: URL
+            theme_header_accessibility:
+              type: section
+              title: Службові тексти (Accessibility)
+              underline: true
+
+            theme_header_menu_label:
+              type: text
+              label: Текст кнопки меню (Aria-label)
+              default: 'Відкрити меню'
+
+            theme_header_search_label:
+              type: text
+              label: Текст кнопки пошуку (Aria-label)
+              default: 'Відкрити пошук'
+        footer_tab:
+          type: tab
+          title: Footer Settings
+          fields:
+            theme_footer_copyright:
+              type: text
+              label: Текст копірайту
+              default: 'Усі права захищені.'
+            theme_footer_watermark:
+              type: text
+              label: Giant Watermark Text
+              default: 'ET NOVA ET VETERA'
+              help: 'Огромный полупрозрачный текст на заднем фоне подвала'
+            theme_footer_social:
+              type: list
+              label: Social Media Links
+              style: vertical
+              fields:
+                .platform:
+                  type: text
+                  label: Platform Name (for screen readers)
+                .url:
+                  type: text
+                  label: Link URL
+                .icon:
+                  type: textarea
+                  label: SVG Icon Code
+                  help: 'Вставьте чистый код <svg> иконки'
+            theme_footer_logos:
+              type: list
+              label: Association Logos
+              style: vertical
+              fields:
+                .name:
+                  type: text
+                  label: Association Name / Placeholder Text
+                .image:
+                  type: filepicker
+                  folder: 'theme://assets/images'
+                  label: Logo Image (Optional)
+                  preview_images: true
