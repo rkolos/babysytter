@@ -1,0 +1,22 @@
+title: Admissions (How to Apply)
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        faq_section:
+          type: tab
+          title: FAQ
+          fields:
+            header.faq_list:
+              name: faq_list
+              type: list
+              label: Questions & Answers
+              fields:
+                .question:
+                  type: text
+                  label: Question
+                .answer:
+                  type: textarea
+                  label: Answer

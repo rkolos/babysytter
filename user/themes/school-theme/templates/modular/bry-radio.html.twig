@@ -1,0 +1,25 @@
+<section class="bry-radio">
+  <div class="container">
+    <div class="grid align-center">
+
+      {# Колонка с логотипом-гифкой #}
+      <div class="col-span-12 col-lg-6 bry-radio__media">
+        <img src="{{ url(page.header.logo_image|default('theme://assets/images/placeholder.svg')) }}" alt="Bry.Radio" class="bry-radio__logo" width="400" height="400" loading="lazy">
+      </div>
+
+      {# Колонка с текстом и кнопкой #}
+      <div class="col-span-12 col-lg-5 col-lg-offset-1 bry-radio__content">
+        <h2 class="sr-only">{{ page.title }}</h2> {# Скрытый заголовок для доступности #}
+
+        <p class="bry-radio__text reveal-hidden">{{ page.content|striptags }}</p>
+
+        {% if page.header.button_text %}
+          <div class="reveal-hidden reveal-delay-200">
+            <a href="{{ page.header.button_url }}" class="btn btn--outline-white">{{ page.header.button_text }}</a>
+          </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>

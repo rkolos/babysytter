@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bryanston School - UI Kit & Developer Guide</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    .uikit-section { padding: 4rem 0; border-bottom: 1px dashed #ccc; }
+    .uikit-title { color: #6e263d; margin-bottom: 2rem; font-family: monospace; }
+    .uikit-canvas { background: #f9f9f9; padding: 2rem; border-radius: 8px; }
+    .uikit-canvas--dark { background: #002754; color: white; }
+    .uikit-nav { position: sticky; top: 1rem; }
+    .uikit-nav__list { list-style: none; margin: 0; padding: 0; }
+    .uikit-nav__list a { display: block; padding: 0.5rem 0; color: var(--color-brand-blue); font-weight: 700; text-decoration: none; }
+    .uikit-nav__list a:hover { color: var(--color-brand-yellow); }
+    .uikit-layout { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 1025px) { .uikit-layout { grid-template-columns: 220px 1fr; } }
+    .uikit-grid-demo > div { background: rgba(110, 38, 61, 0.1); padding: 1rem; border-radius: 4px; text-align: center; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Mega Menu / Header (витрина компонента) -->
+  <header class="site-header" role="banner">
+    <nav class="utility-menu" aria-label="Quick links">
+      <div class="container utility-menu__inner">
+        <ul class="utility-menu__list">
+          <li><a href="https://www.bryanston.co.uk/contact/" class="utility-menu__link">Contact</a></li>
+          <li><a href="https://www.bryanston.co.uk/request-a-prospectus/" class="utility-menu__link">Prospectus</a></li>
+          <li><a href="https://www.bryanston.co.uk/visit/" class="utility-menu__link">Visit</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="container site-header__inner">
+      <a href="/" class="site-logo">Bryanston</a>
+      <button class="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" type="button">
+        <span class="sr-only">Open mobile menu</span>
+        <span class="menu-toggle__icon"></span>
+      </button>
+      <nav id="primary-navigation" class="primary-nav" aria-label="Main navigation">
+        <ul class="primary-nav__list">
+          <li class="primary-nav__item has-dropdown">
+            <a href="#" class="primary-nav__link" aria-haspopup="true" aria-expanded="false">
+              Admissions
+              <svg class="icon-chevron" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.5 8L1 3.5 2.5 2 5.5 5 8.5 2 10 3.5z"/></svg>
+            </a>
+            <div class="mega-menu">
+              <div class="container mega-menu__inner">
+                <div class="grid">
+                  <div class="col-span-3">
+                    <h3 class="mega-menu__title">How to Apply</h3>
+                    <ul class="mega-menu__sublist">
+                      <li><a href="#">School Fees</a></li>
+                      <li><a href="#">Scholarships & Bursaries</a></li>
+                      <li><a href="#">International Admissions</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="primary-nav__item has-dropdown">
+            <a href="#" class="primary-nav__link" aria-haspopup="true" aria-expanded="false">
+              Prep School
+              <svg class="icon-chevron" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.5 8L1 3.5 2.5 2 5.5 5 8.5 2 10 3.5z"/></svg>
+            </a>
+            <div class="mega-menu">
+              <div class="container mega-menu__inner">
+                <div class="grid">
+                  <div class="col-span-3">
+                    <h3 class="mega-menu__title">Prep School</h3>
+                    <ul class="mega-menu__sublist">
+                      <li><a href="#">Pre-Prep</a></li>
+                      <li><a href="#">School Life</a></li>
+                      <li><a href="#">Fees</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <div class="container">
+    <h1>UI Kit / Component Library</h1>
+    <p>Reference guide for Bryanston School static templates. Copy verified HTML markup from this file into new pages.</p>
+
+    <div class="uikit-layout">
+      <nav class="uikit-nav" aria-label="UI Kit navigation">
+        <ul class="uikit-nav__list">
+          <li><a href="#typography">1. Fluid Typography</a></li>
+          <li><a href="#buttons">2. Buttons & Badges</a></li>
+          <li><a href="#forms">3. Form Controls</a></li>
+          <li><a href="#cards">4. Components & Cards</a></li>
+          <li><a href="#accordions">5. Accordions & Rich Text</a></li>
+          <li><a href="#grid">6. Grid & Layout</a></li>
+          <li><a href="#entry-points">7. Entry Points & Explore</a></li>
+        </ul>
+      </nav>
+
+      <div>
+    <!-- ========== 1. Fluid Typography ========== -->
+    <section class="uikit-section" id="typography">
+      <h2 class="uikit-title">1. Fluid Typography</h2>
+      <div class="uikit-canvas">
+        <h1>H1: Award-winning co-educational boarding and day school for ages 3–18</h1>
+        <h2>H2: The Bryanston Method</h2>
+        <h3>H3: Latest News</h3>
+        <p><strong>Body Text:</strong> We believe in a tailored approach to education that empowers pupils to think independently and take ownership of their learning.</p>
+        <p class="lead-text">Lead Paragraph: Bryanston is a school where the Dalton Plan shapes every aspect of teaching, fostering curiosity and resilience.</p>
+      </div>
+    </section>
+
+    <!-- ========== 2. Buttons & Badges ========== -->
+    <section class="uikit-section" id="buttons">
+      <h2 class="uikit-title">2. Buttons & Badges</h2>
+      <div class="uikit-canvas">
+        <div class="flex-gap">
+          <button class="btn btn--primary">Primary Action</button>
+          <button class="btn btn--secondary">Secondary Action</button>
+        </div>
+        <hr class="divider" style="margin: 2rem 0;">
+        <div class="flex-gap" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span class="badge badge--sport">Sport</span>
+          <span class="badge badge--arts">Creative Arts</span>
+          <span class="badge badge--default">General News</span>
+          <span class="badge badge--burgundy">Highlight</span>
+        </div>
+      </div>
+      <div class="uikit-canvas uikit-canvas--dark" style="margin-top: 2rem;">
+        <p style="margin-bottom: 1rem;">Buttons on dark background:</p>
+        <div class="flex-gap">
+          <button class="btn btn--primary">Primary Action</button>
+          <button class="btn btn--secondary">Secondary Action</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 3. Form Controls ========== -->
+    <!-- Form Controls: используйте внутри .container или .form-wrapper -->
+    <section class="uikit-section" id="forms">
+      <h2 class="uikit-title">3. Form Controls</h2>
+      <div class="uikit-canvas">
+        <div class="form-group">
+          <label for="uikit-first-name" class="form-label">First Name</label>
+          <input type="text" id="uikit-first-name" class="form-input" placeholder="e.g. John">
+        </div>
+        <div class="form-group">
+          <label for="uikit-message" class="form-label">Message</label>
+          <textarea id="uikit-message" class="form-textarea" placeholder="Your message…"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="custom-toggle">
+            <input type="checkbox" class="custom-toggle__input">
+            <span class="custom-toggle__box"></span>
+            <span class="custom-toggle__label">Marketing Cookies</span>
+          </label>
+        </div>
+        <div class="form-group">
+          <label class="custom-toggle">
+            <input type="checkbox" class="custom-toggle__input" checked>
+            <span class="custom-toggle__box"></span>
+            <span class="custom-toggle__label">Preferences Cookies</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 4. Components & Cards ========== -->
+    <section class="uikit-section" id="cards">
+      <h2 class="uikit-title">4. Components & Cards</h2>
+
+      <h3>News Card (col-span-12 col-md-6 col-lg-4)</h3>
+      <!-- News Card: рекомендуется col-span-12 col-md-6 col-lg-4 в .grid -->
+      <div class="uikit-canvas grid">
+        <div class="col-span-12 col-md-6 col-lg-4">
+          <article class="news-card">
+            <div class="news-card__image-wrapper">
+              <img src="../assets/images/placeholder.svg" alt="" class="news-card__image">
+            </div>
+            <div class="news-card__content">
+              <h3 class="news-card__title">
+                <a href="#" class="news-card__link">Celebrating Sporting Excellence at Annual Dinner</a>
+              </h3>
+              <div class="news-card__meta">
+                <time class="news-card__date" datetime="2025-03-15">15 Mar 2025</time>
+                <a href="#" class="badge badge--sport">Sport</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 3rem;">Highlight Card (col-span-12 col-lg-6)</h3>
+      <!-- Highlight Card: рекомендуется col-span-12 col-lg-6 в .grid -->
+      <div class="uikit-canvas grid">
+        <div class="col-span-12 col-lg-6">
+          <article class="highlight-card">
+            <a href="#" class="highlight-card__link">
+              <div class="highlight-card__image-wrapper">
+                <img src="../assets/images/placeholder.svg" alt="Sport at Bryanston" class="highlight-card__image">
+                <div class="highlight-card__overlay"></div>
+              </div>
+              <div class="highlight-card__content">
+                <h3 class="highlight-card__title">Sport</h3>
+                <span class="highlight-card__action">Discover more <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2l5 4-5 4V2z"/></svg></span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 3rem;">Dividers & Decorators</h3>
+      <div class="uikit-canvas">
+        <p>Content block above standard divider</p>
+        <hr class="divider">
+        <p>Content block below standard divider</p>
+        <hr class="divider divider--short">
+        <p>Content below short accent divider</p>
+      </div>
+      <div class="uikit-canvas uikit-canvas--dark" style="margin-top: 2rem;">
+        <p>Dark section content</p>
+        <hr class="divider divider--inverse">
+        <p>Dark section content below</p>
+      </div>
+    </section>
+
+    <!-- ========== 5. Accordions & Rich Text ========== -->
+    <section class="uikit-section" id="accordions">
+      <h2 class="uikit-title">5. Accordions & Rich Text</h2>
+      <div class="uikit-canvas">
+        <!-- Accordion: семантические details/summary, Enter/Space без JS -->
+        <div class="accordion-group">
+          <details class="accordion">
+            <summary class="accordion__trigger">
+              <span class="accordion__title">How do we register?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="accordion__content">
+              <div class="accordion__content-inner">
+                <p>Registration is simple and is completed online where you can upload latest school reports and securely pay the registration fee.</p>
+              </div>
+            </div>
+          </details>
+          <details class="accordion">
+            <summary class="accordion__trigger">
+              <span class="accordion__title">When should we register?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="accordion__content">
+              <div class="accordion__content-inner">
+                <p>We encourage families to register when your child is in Year 5 as the admissions process commences when your child is in Year 6 for Year 9 entry.</p>
+              </div>
+            </div>
+          </details>
+          <details class="accordion">
+            <summary class="accordion__trigger">
+              <span class="accordion__title">Do you offer scholarships and bursaries?</span>
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="accordion__content">
+              <div class="accordion__content-inner">
+                <p>The Year 9 scholarship entry deadline is in the Autumn Term of when your child is in Year 8. Bursaries are also available and can be applied for in conjunction with scholarships.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <hr class="divider" style="margin: 2rem 0;">
+
+        <!-- Rich Text: pull-quote, blockquote, списки, image wrapping -->
+        <div class="rich-text">
+          <p class="lead-text">Bryanston's approach to English is dynamic, fostering a love of language and literature.</p>
+          <blockquote class="pull-quote">
+            <p>"The Dalton Plan allows me to manage my own time and focus on areas where I need the most support."</p>
+            <cite>Year 12 Pupil</cite>
+          </blockquote>
+          <p>We believe that if pupils read, they will learn to think for themselves. They are encouraged to read with an open mind.</p>
+          <ul>
+            <li>IGCSE English Literature (CIE – 0992)</li>
+            <li>A Level English Literature (OCR)</li>
+            <li>IB English A Literature</li>
+          </ul>
+          <ol>
+            <li>First step: Complete the registration form</li>
+            <li>Second step: Attend an Imagine Day</li>
+            <li>Third step: Receive an offer</li>
+          </ol>
+          <figure class="align-right">
+            <img src="../assets/images/placeholder.svg" alt="Pupils in library">
+            <figcaption>Sixth form pupils studying in the library.</figcaption>
+          </figure>
+          <p>Text that wraps around the image on desktop. On mobile, the image appears above this paragraph at full width.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. Grid & Layout ========== -->
+    <section class="uikit-section" id="grid">
+      <h2 class="uikit-title">6. Grid & Layout</h2>
+      <div class="uikit-canvas">
+        <p>12-column grid demonstration. Use col-span-* with col-md-*, col-lg-* for responsive layouts.</p>
+        <p><strong>4 + 4 + 4:</strong></p>
+        <div class="grid uikit-grid-demo">
+          <div class="col-span-4">col-span-4</div>
+          <div class="col-span-4">col-span-4</div>
+          <div class="col-span-4">col-span-4</div>
+        </div>
+        <p style="margin-top: 1.5rem;"><strong>6 + 6:</strong></p>
+        <div class="grid uikit-grid-demo">
+          <div class="col-span-6">col-span-6</div>
+          <div class="col-span-6">col-span-6</div>
+        </div>
+        <p style="margin-top: 1.5rem;"><strong>3 + 3 + 3 + 3:</strong></p>
+        <div class="grid uikit-grid-demo">
+          <div class="col-span-3">col-span-3</div>
+          <div class="col-span-3">col-span-3</div>
+          <div class="col-span-3">col-span-3</div>
+          <div class="col-span-3">col-span-3</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 7. Entry Points & Explore ========== -->
+    <section class="uikit-section" id="entry-points">
+      <h2 class="uikit-title">7. Entry Points & Explore</h2>
+
+      <h3>Entry Card (col-span-12 col-md-6 col-lg-3)</h3>
+      <!-- Entry Card: рекомендуется col-span-12 col-md-6 col-lg-3 в .grid (Main Entry Points) -->
+      <div class="uikit-canvas grid">
+        <div class="col-span-12 col-md-6 col-lg-3">
+          <article class="entry-card">
+            <a href="#" class="entry-card__link">
+              <div class="entry-card__image-wrapper">
+                <img src="../assets/images/placeholder.svg" alt="Pre-Prep pupils" class="entry-card__image">
+                <div class="entry-card__overlay"></div>
+              </div>
+              <div class="entry-card__content">
+                <h2 class="entry-card__title">Pre-Prep</h2>
+                <p class="entry-card__subtitle">Ages 3–6</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 3rem;">Explore Card</h3>
+      <!-- Explore Card: используется в explore-matrix__grid -->
+      <div class="uikit-canvas">
+        <div style="max-width: 300px;">
+          <a href="#" class="explore-card">
+            <div class="explore-card__image-wrapper">
+              <img src="../assets/images/placeholder.svg" alt="History of Bryanston" class="explore-card__image">
+              <div class="explore-card__overlay"></div>
+            </div>
+            <h3 class="explore-card__title">History of Bryanston</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+      </div>
+    </div>
+  </div>
+  </main>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

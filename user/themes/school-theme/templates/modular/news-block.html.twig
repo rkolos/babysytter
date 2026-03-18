@@ -1,0 +1,56 @@
+{#
+  Latest News — блок с 3 последними новостями из коллекции /news
+#}
+{% set news_page = page.find('/news') %}
+{% set news_items = news_page ? news_page.collection()|slice(0, 3) : [] %}
+
+{% if news_items is not empty %}
+<section class="site-section site-section--news">
+
+  {# 1. Full-Bleed Заголовок (вынесен ЗА пределы .site-section__inner) #}
+  <div class="news-header-bleed" aria-hidden="true">
+    <div class="news-header-bleed__inner">
+      {# Дублируем текст для эффекта бесконечности/заполнения #}
+      <span>{{ page.title }} + </span>
+      <span>{{ page.title }} + </span>
+      <span>{{ page.title }} + </span>
+    </div>
+  </div>
+  {# Доступный заголовок для скринридеров #}
+  <h2 class="sr-only">{{ page.title }}</h2>
+
+  {# 2. Контентная часть (внутри защищенного контейнера) #}
+  <div class="site-section__inner">
+    <div class="news-grid">
+      {% for item in news_items %}
+        <article class="news-card-v2 reveal-hidden reveal-delay-{{ loop.index0 * 100 }}">
+          <a href="{{ item.url }}" class="news-card-v2__link">
+
+            <div class="news-card-v2__media">
+              {% set image = item.media.images|first %}
+              {% if image %}
+                <img src="{{ image.url }}" alt="{{ item.title|e('html_attr') }}" class="news-card-v2__img">
+              {% else %}
+                <img src="{{ url('theme://assets/images/placeholder.svg') }}" alt="Placeholder" class="news-card-v2__img">
+              {% endif %}
+            </div>
+
+            <div class="news-card-v2__content">
+              <div class="news-card-v2__meta">
+                {# Метаданные: дата и категория #}
+                <span class="news-date">{{ item.date|date("d M Y") }}</span>
+                {% if item.taxonomy.category %}
+                  <span class="news-category">{{ item.taxonomy.category|first }}</span>
+                {% endif %}
+              </div>
+              <h3 class="news-card-v2__title">{{ item.title }}</h3>
+            </div>
+
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+</section>
+{% endif %}

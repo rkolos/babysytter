@@ -1,0 +1,25 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<main id="main-content">
+  <header class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">{{ page.title }}</h1>
+    </div>
+  </header>
+
+  <section class="procedural-section" style="padding: var(--spacing-xxl) 0;">
+    <div class="container">
+      <div class="grid">
+        <div class="col-span-12 col-lg-5 rich-text">
+          {{ page.content|raw }}
+        </div>
+
+        <div class="col-span-12 col-lg-6 col-lg-offset-1">
+          {% include "forms/form.html.twig" %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,6 @@
+{# OpenGraph, Twitter Cards и JSON-LD из плагина SEO #}
+{% include 'partials/seo_data.html.twig' %}
+{# Стандартные мета-теги из page.metadata (в т.ч. description и данные от плагина) #}
+{% for meta in page.metadata %}
+    <meta {% if meta.name %}name="{{ meta.name|e }}" {% endif %}{% if meta.http_equiv %}http-equiv="{{ meta.http_equiv|e }}" {% endif %}{% if meta.charset %}charset="{{ meta.charset|e }}" {% endif %}{% if meta.property %}property="{{ meta.property|e }}" {% endif %}{% if meta.content %}content="{{ meta.content|raw }}" {% endif %}/>
+{% endfor %}

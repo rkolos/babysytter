@@ -1,0 +1,40 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<main id="main-content">
+  <header class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">{{ page.title }}</h1>
+    </div>
+  </header>
+  <section class="editorial-content">
+    <div class="container">
+      <div class="grid">
+        {% for child in page.collection() %}
+          {% set cat = child.taxonomy.category|first %}
+          {% set img = child.media.images|first %}
+          {% set imgSrc = img ? img.url : url('theme://assets/images/placeholder.svg') %}
+          <div class="col-span-12 col-md-6 col-lg-4">
+            <article class="news-card">
+              <a href="{{ child.url }}" class="news-card__link">
+                <div class="news-card__image-wrapper">
+                  <img src="{{ imgSrc }}" alt="" class="news-card__image">
+                </div>
+                <div class="news-card__content">
+                  <h3 class="news-card__title">{{ child.title }}</h3>
+                  <div class="news-card__meta">
+                    <time class="news-card__date" datetime="{{ child.date|date('Y-m-d') }}">{{ child.date|date("d M Y") }}</time>
+                    {% if cat %}
+                      <span class="badge badge--{{ cat|lower == 'sport' ? 'sport' : (cat|lower == 'arts' ? 'arts' : (cat|lower == 'sixth-form' ? 'burgundy' : 'default')) }}">{{ cat|capitalize }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </a>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

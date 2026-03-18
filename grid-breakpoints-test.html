@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breakpoints test — grid.css (Task 2.1)</title>
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/typography.css">
+  <link rel="stylesheet" href="assets/css/grid.css">
+  <style>
+    /* Локальные стили только для демонстрации (контейнер и сетка — из grid.css) */
+    .entry-points { display: grid; gap: 1rem; }
+    .entry-points .card { background: var(--color-bg-surface); padding: 1rem; }
+    @media (min-width: 601px) {
+      .entry-points { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1025px) {
+      .entry-points { grid-template-columns: repeat(4, 1fr); }
+    }
+    .bp-indicator { position: fixed; top: 0; right: 0; background: var(--color-brand-blue); color: #fff; padding: 4px 8px; font-size: 12px; z-index: 9999; }
+    .grid-test .cell { background: var(--color-bg-surface); padding: 1rem; min-height: 60px; }
+  </style>
+</head>
+<body>
+  <div class="bp-indicator" id="bp"></div>
+  <div class="container">
+    <h1>Breakpoints + Grid test (Task 2.1 / 2.2)</h1>
+    <p>Меняйте ширину окна: при 601px — 2 колонки, при 1025px — 4 колонки, при 1281px — контейнер с max-width.</p>
+    <h2>Main Entry Points (имитация)</h2>
+    <div class="entry-points">
+      <div class="card">Pre-Prep (Ages 3-6)</div>
+      <div class="card">Prep School (Ages 6-13)</div>
+      <div class="card">Senior School (Ages 13-16)</div>
+      <div class="card">Sixth Form (Ages 16-18)</div>
+    </div>
+    <h2>12-col grid (Task 2.2): col-span-12 → col-md-6 → col-lg-4</h2>
+    <div class="grid grid-test">
+      <div class="col-span-12 col-md-6 col-lg-4 cell">Блок 1</div>
+      <div class="col-span-12 col-md-6 col-lg-4 cell">Блок 2</div>
+      <div class="col-span-12 col-md-6 col-lg-4 cell">Блок 3</div>
+    </div>
+  </div>
+  <script>
+    (function() {
+      var el = document.getElementById('bp');
+      function update() {
+        var w = window.innerWidth;
+        var label = '&lt;768: mobile | ';
+        if (w >= 1281) label = '≥1281: desktop (max-width)';
+        else if (w >= 1025) label = '≥1025: laptop (4 col)';
+        else if (w >= 768) label = '≥768: tablet';
+        else if (w >= 601) label = '≥601: phablet (2 col)';
+        else label = '&lt;601: mobile (1 col)';
+        el.innerHTML = label + ' — ' + w + 'px';
+      }
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

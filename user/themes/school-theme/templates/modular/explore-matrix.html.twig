@@ -1,0 +1,38 @@
+{#
+  Explore Matrix — сетка навигационных плиток (4 в ряд на десктопе)
+#}
+{% if page.header.explore_items is defined and page.header.explore_items is not empty %}
+<section class="site-section site-section--explore">
+  <div class="site-section__inner">
+
+    {% if page.header.section_title %}
+      <header class="site-section__header reveal-hidden">
+        <h2 class="section-title-small">{{ page.header.section_title }}</h2>
+      </header>
+    {% endif %}
+
+    <div class="explore-grid">
+      {% for item in page.header.explore_items|default([]) %}
+        {% set img_file = item.image|default('placeholder.svg') %}
+        {% set img_url = page.media[img_file] ? page.media[img_file].url : url('theme://assets/images/' ~ img_file) %}
+        <article class="explore-card reveal-hidden reveal-delay-{{ loop.index0 * 100 }}">
+          <a href="{{ item.link|default('#') }}" class="explore-card__link">
+            <div class="explore-card__image-wrapper">
+              <img src="{{ img_url }}" alt="{{ item.title|e('html_attr') }}" class="explore-card__image">
+            </div>
+            <div class="explore-card__content">
+              <div class="explore-card__text">
+                <h3 class="explore-card__title">{{ item.title }}</h3>
+              </div>
+              <span class="explore-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endif %}

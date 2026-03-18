@@ -1,0 +1,53 @@
+/*
+  CSS Variables — Bryanston School Theme (school-theme)
+  Цветовые токены и breakpoints по спецификации info/general.md
+*/
+
+:root {
+  /* Brand colors */
+  --color-brand-blue: #002754;
+  --color-brand-yellow: #f4c430;
+  --color-brand-burgundy: #6e263d;
+
+  /* Typography — bryanston.co.uk */
+  --font-family-primary: "big-caslon-fb", Georgia, serif;
+  --font-family-body: Arial, sans-serif;
+
+  /* Text & backgrounds — #181c29 по оригиналу Fhoke */
+  --color-text-primary: #181c29;
+  --color-bg-base: #ffffff;
+  --color-bg-surface: #f9f9f9;
+
+  /* Секции: тёмный/серый фон, z-index шапки */
+  --color-bg-dark: #1b202c;
+  --color-bg-light-grey: #f0f0f0;
+  --z-index-header: 1000;
+
+  /* Breakpoints (для reference в media queries) */
+  --bp-mobile: 0px;
+  --bp-phablet: 576px;
+  --bp-tablet: 768px;
+  --bp-laptop: 1024px;
+  --bp-desktop: 1280px;
+
+  /* Spacing */
+  --container-padding-mobile: 16px;
+  --container-padding-desktop: 24px;
+  --grid-gap: 24px;
+  --spacing-md: 1rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 2rem;
+  --spacing-xxl: 4rem;
+
+  /* Typography */
+  --font-size-h1: clamp(2.5rem, 5vw + 1rem, 5.125rem);
+  --font-size-h2: clamp(1.5rem, 4vw + 0.75rem, 2.25rem);
+  --font-size-h3: clamp(1.25rem, 3vw + 0.5rem, 2.125rem);
+  --font-size-body: 1rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-small: 0.875rem;
+  --line-height-body: 1.5;
+
+  /* Text */
+  --color-text-secondary: #595959;
+}

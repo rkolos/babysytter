@@ -1,0 +1,36 @@
+# --- Grav CMS ---
+cache/
+logs/
+backup/
+user/data/
+user/config/security.yaml
+vendor/
+
+# --- ОС, IDE, окружение ---
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+.env
+.env.local
+.env.*.local
+
+# --- Frontend / bryanston-ui-kit ---
+node_modules/
+npm-debug.log*
+yarn-error.log*
+dist/
+.cache/
+
+# --- Тесты ---
+tests/_output/
+tests/_support/_generated/
+tests/cache/
+tests/error.log
+
+# --- Сборки плагина admin ---
+user/plugins/admin/js/admin.js
+user/plugins/admin/js/vendor.js
+user/plugins/admin/js/*.map

@@ -1,0 +1,43 @@
+{#
+  Entry Points — сетка навигационных карточек (Pre-Prep, Prep School и т.д.)
+  Liquid-сетка, BEM, эталонная SVG-стрелка.
+#}
+{% if page.header.entry_cards is defined and page.header.entry_cards is not empty %}
+<section class="site-section site-section--entry">
+    <div class="site-section__inner">
+
+        {% if page.header.section_title %}
+            <header class="site-section__header reveal-hidden">
+                <h2 class="section-title-small">{{ page.header.section_title }}</h2>
+            </header>
+        {% endif %}
+
+        <div class="entry-grid">
+            {% for item in page.header.entry_cards %}
+                <article class="entry-card-v2 reveal-hidden reveal-delay-{{ loop.index0 * 100 }}">
+                    <a href="{{ item.link }}" class="entry-card-v2__link">
+                        <div class="entry-card-v2__media">
+                            {% set img_file = item.image|default('placeholder.svg') %}
+                            {% set img_url = page.media[img_file] is defined ? page.media[img_file].url : url('theme://assets/images/' ~ img_file) %}
+                            <img src="{{ img_url }}" alt="{{ item.title }}" loading="lazy">
+                        </div>
+                        <div class="entry-card-v2__content">
+                            <div class="entry-card-v2__txt">
+                                <h3 class="entry-card-v2__title">{{ item.title }}</h3>
+                                {% if item.subtitle %}
+                                    <p class="entry-card-v2__meta">{{ item.subtitle }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="entry-card-v2__icon">
+                                {# Используем эталонную SVG-стрелку #}
+                                <svg viewBox="0 0 20 14" width="20" height="14"><path d="m14,0h-2c0,2.39,1.06,4.53,2.73,6H0v2h14.73c-1.67,1.47-2.73,3.61-2.73,6h2c0-3.31,2.69-6,6-6v-2c-3.31,0-6-2.69-6-6Z" fill="currentColor"></path></svg>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}

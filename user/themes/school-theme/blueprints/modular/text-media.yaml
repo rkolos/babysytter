@@ -1,0 +1,48 @@
+title: Text & Media
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.section_title:
+              type: text
+              label: Section Title
+            header.lead_text:
+              type: textarea
+              label: Lead Text
+              description: 'Optional accent paragraph (e.g. quote)'
+            header.body_text:
+              type: editor
+              label: Body Text
+              description: 'Main content (Markdown supported)'
+            header.media_image:
+              type: text
+              label: Media Image
+              default: placeholder.svg
+              description: 'Filename in theme assets/images/ or module folder'
+            header.cta_text:
+              type: text
+              label: CTA Button Text
+              description: 'Optional (e.g. Read more)'
+            header.cta_url:
+              type: text
+              label: CTA Button URL
+              description: 'If empty, button is hidden'
+            header.media_position:
+              type: select
+              label: Media Position
+              default: right
+              options:
+                right: Right
+                left: Left
+            header.block_theme:
+              type: toggle
+              label: Background Theme
+              highlight: 1
+              default: 'light'
+              options:
+                'light': Light (Grey/White)
+                'dark': Dark (Navy)

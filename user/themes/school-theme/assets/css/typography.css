@@ -1,0 +1,83 @@
+/*
+  Typography — Bryanston School Theme (school-theme)
+  Pixel-perfect по bryanston.co.uk: big-caslon-fb для заголовков, Arial для body
+*/
+
+body {
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-base);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-primary);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-brand-blue);
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+h4, h5, h6 { font-size: clamp(1rem, 2vw + 0.25rem, 1.25rem); }
+
+.rich-text p { margin-bottom: 1.5rem; }
+.rich-text ul, .rich-text ol { margin-bottom: 1.5rem; padding-left: 2rem; }
+.rich-text li { margin-bottom: 0.5rem; }
+
+.rich-text blockquote {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body-lg);
+  font-style: italic;
+  margin: 2rem 0;
+  padding: 1rem 0 1rem 1.5rem;
+  border-left: 4px solid var(--color-brand-blue);
+  color: var(--color-text-primary);
+}
+
+.rich-text .align-left {
+  float: left;
+  margin-right: 2rem;
+  margin-bottom: 1rem;
+  max-width: 50%;
+}
+
+.rich-text .align-right {
+  float: right;
+  margin-left: 2rem;
+  margin-bottom: 1rem;
+  max-width: 50%;
+}
+
+@media (max-width: 767px) {
+  .rich-text .align-left,
+  .rich-text .align-right {
+    float: none;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 1rem;
+    display: block;
+  }
+}
+
+.rich-text::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* Экстремальная типографика для заголовков секций */
+.heading-display {
+  font-family: var(--font-family-headings, serif);
+  font-size: clamp(3rem, 10vw, 8.5rem); /* Динамически масштабируется до огромных размеров */
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+  font-weight: 400;
+  white-space: nowrap; /* Запрещаем перенос, текст должен быть в одну линию */
+  overflow: hidden; /* Обрезаем, если экран слишком узкий */
+}

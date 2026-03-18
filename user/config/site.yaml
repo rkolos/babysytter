@@ -1,0 +1,45 @@
+title: 'Bryanston School'
+default_lang: en
+author:
+  name: 'Fhoke / Developer'
+  email: 'hello@bryanston.co.uk'
+taxonomies:
+  - category
+  - tag
+metadata:
+  description: 'Award-winning co-educational boarding and day school for ages 3-18'
+
+header_menu:
+  - text: 'Admissions'
+    url: '/admissions'
+    has_dropdown: true
+    sub_title: 'How to Apply'
+    dropdown:
+      - text: 'How to Apply'
+        url: '/admissions'
+      - text: 'School Fees'
+        url: '#'
+      - text: 'Scholarships & Bursaries'
+        url: '#'
+  - text: 'Subjects'
+    url: '/subjects-list'
+    has_dropdown: false
+  - text: 'News'
+    url: '/news'
+    has_dropdown: false
+  - text: 'Contact'
+    url: '/contact'
+    has_dropdown: false
+
+footer_links:
+  - text: 'Term Dates'
+    url: '#'
+  - text: 'Job Vacancies'
+    url: '#'
+  - text: 'Contact Us'
+    url: '/contact'
+
+footer_contact:
+  address: "Bryanston School<br>Blandford Forum<br>Dorset DT11 0PX"
+  phone: "01258 452 411"
+  email: "admissions@bryanston.co.uk"

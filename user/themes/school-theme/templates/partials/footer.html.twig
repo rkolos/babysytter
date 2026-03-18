@@ -1,0 +1,58 @@
+<footer class="site-footer section-bg--dark txt-on-dark">
+  
+  {# Водяной знак позиционируется абсолютно относительно футера #}
+  <div class="site-footer__watermark" aria-hidden="true">
+    ET NOVA ET VETERA
+  </div>
+
+  <div class="site-footer__inner">
+    
+    {# Верхний ряд: Заголовок и Контакты (CSS Grid) #}
+    <div class="site-footer__top">
+      <div class="site-footer__col site-footer__col--heading">
+        <h2 class="site-footer__heading">Let's talk</h2>
+      </div>
+      
+      <div class="site-footer__col site-footer__col--contact">
+        <h3 class="site-footer__title">Get in touch</h3>
+        <address class="site-footer__address">
+          {{ site.footer_contact.address|raw }}
+        </address>
+        <div class="site-footer__contact-links">
+          <a href="tel:{{ site.footer_contact.phone|replace({' ': ''}) }}">{{ site.footer_contact.phone }}</a><br>
+          <a href="mailto:{{ site.footer_contact.email }}">{{ site.footer_contact.email }}</a>
+        </div>
+      </div>
+      
+      <div class="site-footer__col site-footer__col--links">
+        <h3 class="site-footer__title">Quick Links</h3>
+        <ul class="site-footer__list">
+          {% if site.footer_links is defined %}
+            {% for link in site.footer_links %}
+              <li><a href="{{ link.url }}">{{ link.text }}</a></li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+
+    {# Средний ряд: Логотипы #}
+    <div class="site-footer__logos">
+       <span class="logo-placeholder">HMC</span>
+       <span class="logo-placeholder">BSA</span>
+       <span class="logo-placeholder">ISBA</span>
+       <span class="logo-placeholder">AGBIS</span>
+    </div>
+
+    {# Нижний ряд: Копирайт #}
+    <div class="site-footer__bottom">
+      <p class="copyright">&copy; {{ "now"|date("Y") }} Bryanston School. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>

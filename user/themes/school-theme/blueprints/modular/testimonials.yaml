@@ -1,0 +1,32 @@
+title: Testimonials
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.section_title:
+              type: text
+              label: Section Title
+              default: 'Beyond Bryanston'
+            header.testimonials_list:
+              name: testimonials_list
+              type: list
+              label: Testimonials
+              fields:
+                .quote:
+                  type: textarea
+                  label: Quote
+                .author_name:
+                  type: text
+                  label: Author Name
+                .author_role:
+                  type: text
+                  label: Author Role
+                .author_image:
+                  type: text
+                  label: Author Image
+                  default: placeholder.svg
+                  description: 'Filename in theme assets/images/ or module folder'

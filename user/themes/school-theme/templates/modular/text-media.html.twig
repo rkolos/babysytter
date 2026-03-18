@@ -1,0 +1,47 @@
+{#
+  Text & Media — универсальный блок текст + изображение
+  media_position: left | right — порядок колонок
+  block_theme: light | dark — фон блока
+#}
+{% set img_file = header.media_image|default('placeholder.svg') %}
+{% set img_url = page.media[img_file] ? page.media[img_file].url : url('theme://assets/images/' ~ img_file) %}
+{% set theme_class = header.block_theme|default('light') == 'dark' ? 'section-bg--dark txt-on-dark' : 'section-bg--light txt-on-light' %}
+
+<section class="site-section {{ theme_class }}">
+  <div class="site-section__inner">
+    <div class="text-media-split">
+      {# Текстовая колонка #}
+      <div class="text-media-split__txt {{ header.media_position|default('right') == 'left' ? 'order-last' : 'order-first' }} reveal-hidden">
+        <div class="text-media-split__content">
+          <h2 class="text-media-split__title">{{ header.section_title }}</h2>
+
+          {% if header.lead_text %}
+            <p>{{ header.lead_text }}</p>
+          {% endif %}
+
+          {% if header.body_text %}
+            <div>{{ header.body_text|markdown }}</div>
+          {% endif %}
+
+          {% if header.cta_url %}
+            <a href="{{ header.cta_url }}" class="btn btn--primary">{{ header.cta_text|default('Read more') }}</a>
+          {% endif %}
+        </div>
+      </div>
+
+      {# Медиа колонка #}
+      <div class="text-media-split__media {{ header.media_position|default('right') == 'left' ? 'order-first' : 'order-last' }} reveal-hidden">
+        <div class="media-square">
+          <img src="{{ img_url }}" alt="{{ header.section_title|e('html_attr') }}" loading="lazy">
+
+          <button type="button" class="play-btn-overlay" aria-label="Play video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

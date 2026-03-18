@@ -1,0 +1,49 @@
+/*
+  CSS Reset — базовые стили для унификации рендеринга (Bryanston UI Kit).
+  Обеспечивает предсказуемую блочную модель и сброс кроссбраузерных различий.
+*/
+
+/* 1. Глобальное переопределение блочной модели */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Сброс внешних и внутренних отступов; списки без маркеров */
+body,
+h1, h2, h3, h4, h5, h6,
+p, ul, ol, li,
+blockquote, figure, pre,
+dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* 3. Адаптивность медиа-контента по умолчанию */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 4. Наследование типографики элементами форм */
+input, button, textarea, select {
+  font: inherit;
+  border: none;
+  background: transparent;
+}
+
+/* 5. Оптимизация рендеринга текста */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 6. Предотвращение переполнения (overflow) длинными словами/URL */
+p, h1, h2, h3, h4, h5, h6, a, span, li, td, th {
+  overflow-wrap: break-word;
+}

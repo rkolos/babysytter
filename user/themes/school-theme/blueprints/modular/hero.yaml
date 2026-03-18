@@ -1,0 +1,24 @@
+title: Hero
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.hero_title:
+              type: text
+              label: Hero Title
+              default: 'Award-winning co-educational boarding and day school for ages 3-18'
+              description: 'Main headline displayed on the hero section'
+            header.hero_video:
+              type: text
+              label: Hero Video
+              default: 'hero-video.mp4'
+              description: 'Filename (e.g. hero-video.mp4). Place file in theme assets/images/ or upload to module folder via Media tab'
+            header.hero_poster:
+              type: text
+              label: Hero Poster Image
+              default: 'hero-poster.svg'
+              description: 'Filename for poster (e.g. hero-poster.svg). Shown before video loads. Place in theme assets/images/'

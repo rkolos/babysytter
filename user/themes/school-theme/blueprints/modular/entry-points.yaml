@@ -1,0 +1,31 @@
+title: Entry Points
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.section_title:
+              type: text
+              label: Section Title
+            header.entry_cards:
+              name: entry_cards
+              type: list
+              label: Entry Cards
+              fields:
+                .title:
+                  type: text
+                  label: Title
+                .subtitle:
+                  type: text
+                  label: Subtitle
+                .image:
+                  type: text
+                  label: Image
+                  default: placeholder.svg
+                  description: 'Filename in theme assets/images/ or module folder'
+                .link:
+                  type: text
+                  label: Link URL

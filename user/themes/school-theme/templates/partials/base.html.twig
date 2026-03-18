@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ grav.language.getActive ?: theme_config.default_lang }}">
+<head>
+{% block head %}
+    <meta charset="utf-8" />
+    <title>{% if header.title %}{{ header.title|e('html') }} | {% endif %}{{ site.title|e('html') }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {# Стандартные мета-теги #}
+    {% include 'partials/metadata.html.twig' %}
+
+    {# Подключение pixel-perfect архитектуры со строгим приоритетом (чем выше цифра, тем раньше загрузится) #}
+    {% do assets.addCss('theme://assets/css/reset.css', 107) %}
+    {% do assets.addCss('theme://assets/css/fonts.css', 106) %}
+    {% do assets.addCss('theme://assets/css/variables.css', 105) %}
+    {% do assets.addCss('theme://assets/css/typography.css', 104) %}
+    {% do assets.addCss('theme://assets/css/grid.css', 103) %}
+    {% do assets.addCss('theme://assets/css/components.css', 102) %}
+    {% do assets.addCss('theme://assets/css/utilities.css', 101) %}
+
+    {# Подключение JS в конец body #}
+    {% do assets.addJs('theme://assets/js/main.js', {group: 'bottom'}) %}
+
+    {# Вывод скомпилированных CSS #}
+    {{ assets.css()|raw }}
+{% endblock head %}
+</head>
+<body class="{{ page.header.body_classes|default('') }}">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    {# Глобальная шапка (создадим на следующем шаге) #}
+    {% include 'partials/header.html.twig' ignore missing %}
+
+    {# Динамический контент страниц #}
+    {% block content %}
+    {% endblock %}
+
+    {# Глобальный подвал (создадим на следующем шаге) #}
+    {% include 'partials/footer.html.twig' ignore missing %}
+
+    {# Вывод скриптов #}
+    {{ assets.js('bottom')|raw }}
+
+</body>
+</html>

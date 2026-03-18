@@ -1,0 +1,40 @@
+{#
+  Site Banner (Hero) — модуль главного экрана с видео-фоном.
+  Переменные: header.hero_title, header.hero_video, header.hero_poster
+  Структура и классы — эталон (site-banner, icon-link).
+#}
+<section class="site-banner site-banner--media-selection section-bg--black txt-on-black">
+    <div class="site-banner__inner">
+        <div class="site-banner__content">
+
+            <div class="site-banner__txt">
+                <h1>{{ page.header.hero_title }}<br></h1>
+            </div>
+
+            <div class="site-banner__btn">
+                <a href="#" class="icon-link" aria-label="Watch the full video">
+                    <span class="icon-link__txt">
+                        {# Атрибут data-txt критичен для CSS-анимации сдвига #}
+                        <span data-txt="Watch the full video">Watch the full video</span>
+                    </span>
+                    <span class="icon-link__icon">
+                        {# Оригинал использует 2 стрелки для sliding-эффекта #}
+                        <svg viewBox="0 0 20 14"><path d="m14,0h-2c0,2.39,1.06,4.53,2.73,6H0v2h14.73c-1.67,1.47-2.73,3.61-2.73,6h2c0-3.31,2.69-6,6-6v-2c-3.31,0-6-2.69-6-6Z" fill="currentColor"></path></svg>
+                        <svg viewBox="0 0 20 14"><path d="m14,0h-2c0,2.39,1.06,4.53,2.73,6H0v2h14.73c-1.67,1.47-2.73,3.61-2.73,6h2c0-3.31,2.69-6,6-6v-2c-3.31,0-6-2.69-6-6Z" fill="currentColor"></path></svg>
+                    </span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <video class="site-banner__vid" muted loop playsinline autoplay preload="metadata" poster="{{ url(page.header.hero_poster) }}">
+        <source src="{{ url(page.header.hero_video) }}" type="video/mp4">
+    </video>
+
+    <div class="site-banner__large-txt">
+        <div class="site-banner__large-txt-inner">
+            <span>Bryanston</span>
+        </div>
+    </div>
+</section>

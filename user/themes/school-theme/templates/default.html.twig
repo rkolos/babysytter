@@ -1,0 +1,26 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<main id="main-content">
+
+  <header class="page-hero" style="background-color: var(--color-bg-surface); padding-top: 120px; padding-bottom: 60px;">
+    <div class="container">
+      <h1 class="page-hero__title">{{ page.title }}</h1>
+    </div>
+  </header>
+
+  <section class="editorial-content" style="padding-top: var(--spacing-xl); padding-bottom: var(--spacing-xxl);">
+    <div class="container">
+      <div class="grid justify-center">
+        <div class="col-span-12 col-lg-8 rich-text">
+
+          {# Здесь выводится контент из Markdown-файла страницы #}
+          {{ page.content|raw }}
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}

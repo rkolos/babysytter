@@ -1,0 +1,30 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<main id="main-content">
+  <header class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">{{ page.title }}</h1>
+      <div class="page-hero__meta">
+        {% if page.header.date %}
+          <time class="page-hero__date" datetime="{{ page.header.date|date('c') }}">{{ page.header.date|date("d F Y") }}</time>
+        {% endif %}
+        {% set cat = page.taxonomy.category|first %}
+        {% if cat %}
+          <span class="badge badge--{{ cat|lower == 'sport' ? 'sport' : (cat|lower == 'arts' ? 'arts' : (cat|lower == 'sixth-form' ? 'burgundy' : 'default')) }}">{{ cat|capitalize }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <section class="editorial-content">
+    <div class="container">
+      <div class="grid justify-center">
+        <div class="col-span-12 col-lg-8 rich-text">
+          {{ page.content|raw }}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

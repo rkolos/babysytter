@@ -1,0 +1,11 @@
+state: enabled
+email: kolos.roman@gmail.com
+fullname: 'Roman Kolos'
+title: Administrator
+access:
+  admin:
+    login: true
+    super: true
+  site:
+    login: true
+hashed_password: $2y$10$XYgIsRV9dbecjFgL/eNlLe45kUbP/AGoSmyQCzPUm3h1wx8IugY3i

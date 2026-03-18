@@ -1,0 +1,29 @@
+title: Explore Matrix
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.section_title:
+              type: text
+              label: Section Title
+              default: 'Explore our School'
+            header.explore_items:
+              name: explore_items
+              type: list
+              label: Explore Items
+              fields:
+                .title:
+                  type: text
+                  label: Title
+                .image:
+                  type: text
+                  label: Image
+                  default: placeholder.svg
+                  description: 'Filename in theme assets/images/ or module folder'
+                .link:
+                  type: text
+                  label: Link URL

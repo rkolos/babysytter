@@ -1,0 +1,9 @@
+{% extends 'partials/base.html.twig' %}
+
+{% block content %}
+<main id="main-content">
+  {% for module in page.collection() if module.header.visible is not same as(false) %}
+    {{ module.content|raw }}
+  {% endfor %}
+</main>
+{% endblock %}

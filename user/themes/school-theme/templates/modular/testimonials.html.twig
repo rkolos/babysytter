@@ -1,0 +1,43 @@
+{#
+  Testimonials — полноэкранный тёмный слайдер отзывов (Beyond Bryanston)
+#}
+{% if page.header.testimonials_list is defined and page.header.testimonials_list is not empty %}
+<section class="testimonials text-media-block--dark">
+  <div class="container testimonials__container">
+
+    <p class="testimonials__label">{{ page.header.section_title|default('Beyond Bryanston') }}</p>
+
+    <div class="testimonials__track">
+      {% for item in page.header.testimonials_list|default([]) %}
+        <article class="testimonial-slide">
+          <blockquote class="testimonial-slide__quote">
+            "{{ item.quote }}"
+          </blockquote>
+
+          <div class="testimonial-slide__footer">
+            <div class="testimonial-slide__author">
+              {% set author_img = item.author_image|default('placeholder.svg') %}
+              {% set author_img_url = page.media[author_img] ? page.media[author_img].url : url('theme://assets/images/' ~ author_img) %}
+              <img src="{{ author_img_url }}" alt="{{ item.author_name|e('html_attr') }}" class="testimonial-slide__avatar" width="86" height="100" loading="lazy">
+              <div class="testimonial-slide__author-info">
+                <strong class="author-name">{{ item.author_name }}</strong>
+                <span class="author-role">{{ item.author_role }}</span>
+              </div>
+            </div>
+
+            <div class="testimonial-slide__controls">
+              <button type="button" class="slide-control" data-slide="prev" aria-label="Previous testimonial">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="slide-control" data-slide="next" aria-label="Next testimonial">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endif %}
