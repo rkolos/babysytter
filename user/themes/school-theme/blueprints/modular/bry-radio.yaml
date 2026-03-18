@@ -7,13 +7,18 @@ form:
       fields:
         content:
           fields:
+            header.section_title:
+              type: text
+              label: Прихований заголовок (для SEO)
+              default: 'Радіо Браянстон'
             header.logo_image:
               type: filepicker
               folder: 'theme://assets/images'
               label: Animated Logo (GIF)
             header.button_text:
               type: text
-              label: Button Text
+              label: Текст кнопки
+              default: 'СЛУХАТИ ОСТАННІ ЕПІЗОДИ'
             header.button_url:
               type: text
               label: Button URL

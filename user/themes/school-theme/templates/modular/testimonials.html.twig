@@ -5,7 +5,7 @@
 <section class="testimonials text-media-block--dark">
   <div class="container testimonials__container">
 
-    <p class="testimonials__label">{{ page.header.section_title|default('Beyond Bryanston') }}</p>
+    <p class="testimonials__label">{{ page.header.section_title|default('Поза межами школи') }}</p>
 
     <div class="testimonials__track">
       {% for item in page.header.testimonials_list|default([]) %}
@@ -16,12 +16,12 @@
 
           <div class="testimonial-slide__footer">
             <div class="testimonial-slide__author">
-              {% set author_img = item.author_image|default('placeholder.svg') %}
-              {% set author_img_url = page.media[author_img] ? page.media[author_img].url : url('theme://assets/images/' ~ author_img) %}
-              <img src="{{ author_img_url }}" alt="{{ item.author_name|e('html_attr') }}" class="testimonial-slide__avatar" width="86" height="100" loading="lazy">
+              {% set author_img = item.image ?? item.author_image|default('placeholder.svg') %}
+              {% set author_img_url = item.image ? url(item.image) : (page.media[author_img] ? page.media[author_img].url : url('theme://assets/images/' ~ author_img)) %}
+              <img src="{{ author_img_url }}" alt="{{ (item.author ?? item.author_name)|e('html_attr') }}" class="testimonial-slide__avatar" width="86" height="100" loading="lazy">
               <div class="testimonial-slide__author-info">
-                <strong class="author-name">{{ item.author_name }}</strong>
-                <span class="author-role">{{ item.author_role }}</span>
+                <strong class="author-name">{{ item.author ?? item.author_name }}</strong>
+                <span class="author-role">{{ item.role ?? item.author_role }}</span>
               </div>
             </div>
 

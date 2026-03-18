@@ -11,13 +11,13 @@
   <div class="news-header-bleed" aria-hidden="true">
     <div class="news-header-bleed__inner">
       {# Дублируем текст для эффекта бесконечности/заполнения #}
-      <span>{{ page.title }} + </span>
-      <span>{{ page.title }} + </span>
-      <span>{{ page.title }} + </span>
+      <span>{{ page.header.section_title|default('Останні новини та блоги') }} + </span>
+      <span>{{ page.header.section_title|default('Останні новини та блоги') }} + </span>
+      <span>{{ page.header.section_title|default('Останні новини та блоги') }} + </span>
     </div>
   </div>
   {# Доступный заголовок для скринридеров #}
-  <h2 class="sr-only">{{ page.title }}</h2>
+  <h2 class="sr-only">{{ page.header.section_title|default('Останні новини та блоги') }}</h2>
 
   {# 2. Контентная часть (внутри защищенного контейнера) #}
   <div class="site-section__inner">

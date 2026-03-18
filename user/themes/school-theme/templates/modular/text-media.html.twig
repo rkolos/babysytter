@@ -24,7 +24,7 @@
           {% endif %}
 
           {% if header.cta_url %}
-            <a href="{{ header.cta_url }}" class="btn btn--primary">{{ header.cta_text|default('Read more') }}</a>
+            <a href="{{ header.cta_url }}" class="btn btn--primary">{{ header.cta_text|default('Читати далі') }}</a>
           {% endif %}
         </div>
       </div>
@@ -34,7 +34,7 @@
         <div class="media-square">
           <img src="{{ img_url }}" alt="{{ header.section_title|e('html_attr') }}" loading="lazy">
 
-          <button type="button" class="play-btn-overlay" aria-label="Play video">
+          <button type="button" class="play-btn-overlay" aria-label="{{ page.header.play_button_label|default('Відтворити відео') }}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>

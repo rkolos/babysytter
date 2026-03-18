@@ -9,21 +9,22 @@ form:
           fields:
             header.section_title:
               type: text
-              label: Section Title
-              default: 'Explore our School'
+              label: Заголовок секції
+              default: 'Дізнайтеся більше про нашу школу'
             header.explore_items:
               name: explore_items
               type: list
-              label: Explore Items
+              label: Елементи
               fields:
                 .title:
                   type: text
-                  label: Title
+                  label: Заголовок
                 .image:
                   type: text
-                  label: Image
+                  label: Зображення
                   default: placeholder.svg
                   description: 'Filename in theme assets/images/ or module folder'
+                  help: 'Рекомендоване співвідношення сторін 4:3 (альбомна)'
                 .link:
                   type: text
-                  label: Link URL
+                  label: Посилання (URL)

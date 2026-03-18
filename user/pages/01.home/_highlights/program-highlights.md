@@ -1,26 +1,26 @@
 ---
 title: Program Highlights
 visible: true
-section_title: Learn more about our school
+section_title: Дізнайтеся більше про нашу школу
 highlight_items:
   -
-    title: Sport
+    title: Спорт
     image: highlight-sport.webp
     link: 'https://www.bryanston.co.uk/sport/'
-    action_text: Discover more
+    action_text: Дізнатися більше
   -
-    title: Creative and Performing Arts
+    title: Творчі та сценічні мистецтва
     image: highlight-arts.webp
     link: 'https://www.bryanston.co.uk/senior-school/performing-arts/'
-    action_text: Discover more
+    action_text: Дізнатися більше
   -
-    title: Boarding and Pastoral Care
+    title: Пансіон та догляд
     image: highlight-boarding.webp
     link: 'https://www.bryanston.co.uk/school-life/boarding/'
-    action_text: Discover more
+    action_text: Дізнатися більше
   -
-    title: Entrepreneurship and Innovation
+    title: Підприємництво та інновації
     image: highlight-entrepreneurship.webp
     link: 'https://www.bryanston.co.uk/school-life/entrepreneurship/'
-    action_text: Discover more
+    action_text: Дізнатися більше
 ---

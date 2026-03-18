@@ -9,23 +9,25 @@ form:
           fields:
             header.section_title:
               type: text
-              label: Section Title
+              label: Заголовок секції
+              default: 'Наші основні напрямки'
             header.entry_cards:
               name: entry_cards
               type: list
-              label: Entry Cards
+              label: Картки напрямків
               fields:
                 .title:
                   type: text
-                  label: Title
+                  label: Назва (напр. Pre-Prep)
                 .subtitle:
                   type: text
-                  label: Subtitle
+                  label: Підзаголовок
                 .image:
                   type: text
-                  label: Image
+                  label: Зображення
                   default: placeholder.svg
                   description: 'Filename in theme assets/images/ or module folder'
+                  help: 'ВАЖЛИВО: Рекомендоване співвідношення сторін 4:5 (портрет)'
                 .link:
                   type: text
-                  label: Link URL
+                  label: Посилання (URL)

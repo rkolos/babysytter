@@ -9,7 +9,7 @@
 
       {# Колонка с текстом и кнопкой #}
       <div class="col-span-12 col-lg-5 col-lg-offset-1 bry-radio__content">
-        <h2 class="sr-only">{{ page.title }}</h2> {# Скрытый заголовок для доступности #}
+        <h2 class="sr-only">{{ page.header.section_title|default('Радіо Браянстон') }}</h2> {# Скрытый заголовок для доступности #}
 
         <p class="bry-radio__text reveal-hidden">{{ page.content|striptags }}</p>
 

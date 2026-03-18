@@ -2,7 +2,7 @@
   
   {# Водяной знак позиционируется абсолютно относительно футера #}
   <div class="site-footer__watermark" aria-hidden="true">
-    ET NOVA ET VETERA
+    {{ config.theme.theme_footer_watermark|default('ET NOVA ET VETERA') }}
   </div>
 
   <div class="site-footer__inner">
@@ -38,19 +38,24 @@
 
     {# Средний ряд: Логотипы #}
     <div class="site-footer__logos">
-       <span class="logo-placeholder">HMC</span>
-       <span class="logo-placeholder">BSA</span>
-       <span class="logo-placeholder">ISBA</span>
-       <span class="logo-placeholder">AGBIS</span>
+      {% for logo in config.theme.theme_footer_logos|default([]) %}
+        {% if logo.image %}
+          <img src="{{ url(logo.image) }}" alt="{{ logo.name }}" class="footer-logo-img">
+        {% else %}
+          <span class="logo-placeholder">{{ logo.name }}</span>
+        {% endif %}
+      {% endfor %}
     </div>
 
     {# Нижний ряд: Копирайт #}
     <div class="site-footer__bottom">
-      <p class="copyright">&copy; {{ "now"|date("Y") }} Bryanston School. All rights reserved.</p>
+      <p class="copyright">&copy; {{ "now"|date("Y") }} Bryanston School. {{ config.theme.theme_footer_copyright|default('Усі права захищені.') }}</p>
       <div class="social-icons">
-        <a href="#" aria-label="Twitter">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
+        {% for social in config.theme.theme_footer_social|default([]) %}
+          <a href="{{ social.url }}" aria-label="{{ social.platform }}">
+            {{ social.icon|raw }}
+          </a>
+        {% endfor %}
       </div>
     </div>
 

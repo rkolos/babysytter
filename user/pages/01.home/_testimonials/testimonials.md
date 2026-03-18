@@ -1,7 +1,7 @@
 ---
-title: Beyond Bryanston
+title: Поза межами школи
 visible: true
-section_title: Beyond Bryanston
+section_title: Поза межами школи
 testimonials_list:
   -
     quote: '"Bryanston helped me find my direction. I found my individuality and who I am today."'

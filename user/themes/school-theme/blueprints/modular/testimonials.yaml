@@ -9,24 +9,22 @@ form:
           fields:
             header.section_title:
               type: text
-              label: Section Title
-              default: 'Beyond Bryanston'
+              label: Малий заголовок секції
+              default: 'Поза межами школи'
             header.testimonials_list:
-              name: testimonials_list
               type: list
-              label: Testimonials
+              label: Список відгуків
               fields:
+                .image:
+                  type: filepicker
+                  label: Фото автора
+                  help: 'Рекомендовано: квадратне фото (1:1), 400x400px'
                 .quote:
                   type: textarea
-                  label: Quote
-                .author_name:
+                  label: Текст цитати
+                .author:
                   type: text
-                  label: Author Name
-                .author_role:
+                  label: Ім'я автора
+                .role:
                   type: text
-                  label: Author Role
-                .author_image:
-                  type: text
-                  label: Author Image
-                  default: placeholder.svg
-                  description: 'Filename in theme assets/images/ or module folder'
+                  label: Посада або статус

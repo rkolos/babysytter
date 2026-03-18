@@ -12,10 +12,11 @@
             </div>
 
             <div class="site-banner__btn">
-                <a href="#" class="icon-link" aria-label="Watch the full video">
+                {% set hero_btn_txt = page.header.hero_button_text|default('Дивитися повне відео') %}
+                <a href="#" class="icon-link" aria-label="{{ hero_btn_txt }}">
                     <span class="icon-link__txt">
                         {# Атрибут data-txt критичен для CSS-анимации сдвига #}
-                        <span data-txt="Watch the full video">Watch the full video</span>
+                        <span data-txt="{{ hero_btn_txt }}">{{ hero_btn_txt }}</span>
                     </span>
                     <span class="icon-link__icon">
                         {# Оригинал использует 2 стрелки для sliding-эффекта #}
@@ -34,7 +35,7 @@
 
     <div class="site-banner__large-txt">
         <div class="site-banner__large-txt-inner">
-            <span>Bryanston</span>
+            <span>{{ page.header.hero_watermark|default('Bryanston') }}</span>
         </div>
     </div>
 </section>

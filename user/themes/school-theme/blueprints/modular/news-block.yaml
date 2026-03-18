@@ -1,0 +1,14 @@
+title: News Block
+'@extends': default
+
+form:
+  fields:
+    tabs:
+      fields:
+        content:
+          fields:
+            header.section_title:
+              type: text
+              label: Заголовок новин (Marquee)
+              default: 'Останні новини та блоги'
+              help: 'Цей текст буде відображатися як великий рухомий рядок'

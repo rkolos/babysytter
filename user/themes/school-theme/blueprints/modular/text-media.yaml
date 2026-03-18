@@ -9,7 +9,8 @@ form:
           fields:
             header.section_title:
               type: text
-              label: Section Title
+              label: Заголовок секції
+              default: 'Метод Браянстона'
             header.lead_text:
               type: textarea
               label: Lead Text
@@ -20,9 +21,14 @@ form:
               description: 'Main content (Markdown supported)'
             header.media_image:
               type: text
-              label: Media Image
+              label: Зображення
               default: placeholder.svg
               description: 'Filename in theme assets/images/ or module folder'
+              help: 'ВАЖЛИВО: Використовуйте квадратне зображення (1:1)'
+            header.play_button_label:
+              type: text
+              label: Текст для кнопки Play (Accessibility)
+              default: 'Відтворити відео'
             header.cta_text:
               type: text
               label: CTA Button Text

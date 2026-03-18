@@ -1,22 +1,22 @@
 ---
 title: Explore our School
 visible: true
-section_title: 'Explore our school'
+section_title: 'Дізнайтеся більше про нашу школу'
 explore_items:
   -
-    title: History of Bryanston
+    title: Історія Браянстона
     image: explore-history.webp
     link: 'https://www.bryanston.co.uk/about/history-of-bryanston/'
   -
-    title: The Bryanston Method
+    title: Метод Браянстона
     image: explore-method.webp
     link: 'https://www.bryanston.co.uk/the-bryanston-method/'
   -
-    title: Admissions
+    title: Вступ
     image: explore-admissions.webp
     link: 'https://www.bryanston.co.uk/admissions/'
   -
-    title: Virtual Tour
+    title: Віртуальний тур
     image: explore-virtual-tour.webp
     link: 'https://www.bryanston.co.uk/virtual-tour/'
 ---

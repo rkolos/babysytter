@@ -22,3 +22,11 @@ form:
               label: Hero Poster Image
               default: 'hero-poster.svg'
               description: 'Filename for poster (e.g. hero-poster.svg). Shown before video loads. Place in theme assets/images/'
+            header.hero_button_text:
+              type: text
+              label: Текст кнопки
+              default: 'Дивитися повне відео'
+            header.hero_watermark:
+              type: text
+              label: Водяний знак на фоні
+              default: 'Bryanston'

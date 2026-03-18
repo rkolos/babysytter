@@ -9,25 +9,26 @@ form:
           fields:
             header.section_title:
               type: text
-              label: Section Title
-              default: 'Learn more about our school'
+              label: Заголовок секції
+              default: 'Дізнайтеся більше про нашу школу'
             header.highlight_items:
               name: highlight_items
               type: list
-              label: Highlight Items
+              label: Картки програм
               fields:
                 .title:
                   type: text
-                  label: Title
+                  label: Заголовок
                 .image:
                   type: text
-                  label: Image
+                  label: Зображення
                   default: placeholder.svg
                   description: 'Filename in theme assets/images/ or module folder'
+                  help: 'Рекомендоване співвідношення сторін 4:3 (альбомна)'
                 .link:
                   type: text
-                  label: Link URL
+                  label: Посилання (URL)
                 .action_text:
                   type: text
-                  label: Action Text
-                  default: 'Discover more'
+                  label: Текст кнопки
+                  default: 'Дізнатися більше'

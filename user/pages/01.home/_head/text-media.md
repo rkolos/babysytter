@@ -2,12 +2,12 @@
 title: Meet our Head
 visible: true
 template: modular/text-media
-section_title: Meet our Head
-lead_text: '"At Bryanston, we blend traditional values with a modern, creative approach to education, encapsulated in our school motto, et nova et vetera – the best of both new and old. This philosophy, inspired by our founder, forms the bedrock of Bryanston''s distinctive culture.'
-body_text: "Since 1928, creativity and individual spirit has been at the heart of our culture. Our commitment to unbounded thinking inspires us to remain open-minded and continuously challenge ourselves."
+section_title: Знайомтесь із нашим директором
+lead_text: '"У Браянстоні ми поєднуємо традиційні цінності з сучасним, творчим підходом до освіти — це відображено в нашому девізі et nova et vetera: найкраще з нового й старого. Ця філософія, натхненна засновником школи, є основою самобутньої культури Браянстона.'
+body_text: "З 1928 року творчість та індивідуальний дух — у центрі нашої культури. Наша відданість вільному мисленню надихає нас залишатися відкритими і постійно ставити собі нові виклики."
 media_image: head-richard-jones.webp
 media_position: left
 block_theme: 'dark'
-cta_text: Read more
+cta_text: Читати далі
 cta_url: 'https://www.bryanston.co.uk/meet-our-head-richard-jones/'
 ---
